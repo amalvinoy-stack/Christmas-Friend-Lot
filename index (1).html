@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#10372e">
+<title>Christmas Friend · Secret Santa</title>
+<style>
+:root{--pine:#10372e;--pine2:#1d5845;--red:#a93643;--gold:#edca7a;--cream:#fffaf0;--ink:#23372f;--muted:#718078;--line:#e8e1d4}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at top,#28634d 0,#123d32 48%,#081f1a 100%);font-family:system-ui,-apple-system,Segoe UI,sans-serif;color:var(--ink)}
+.snow{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}.flake{position:absolute;top:-20px;color:#fff;opacity:.72;animation:fall linear infinite;text-shadow:0 0 8px #fff}@keyframes fall{to{transform:translateY(110vh) translateX(35px) rotate(360deg)}}
+.wrap{position:relative;z-index:1;width:min(900px,calc(100% - 26px));margin:auto;padding:25px 0 45px}
+header{text-align:center;color:#fff;padding:22px 10px 28px}.lights{color:var(--gold);letter-spacing:10px;font-size:18px}.eyebrow{text-transform:uppercase;letter-spacing:4px;font-size:10px;color:#d5ae59;font-weight:900;margin-top:12px}
+h1{font:clamp(38px,8vw,65px)/1.05 Georgia,serif;color:#fff4d7;margin:12px 0}.tagline{color:#d4e5db;margin:0;font-size:14px}
+.card{background:var(--cream);border-radius:22px;padding:clamp(18px,4vw,29px);box-shadow:0 20px 55px #031a14a8;margin:0 0 18px;border:1px solid #ffffff50}
+h2{font:25px Georgia,serif;color:var(--pine);margin:0 0 7px}.muted{color:var(--muted);font-size:13px;line-height:1.55}
+label{display:block;font-size:11px;font-weight:850;letter-spacing:.7px;color:#52665c;margin:12px 0 6px}
+input{width:100%;padding:12px;border:1px solid #d8dfd5;border-radius:10px;font:inherit;background:#fff;color:var(--ink);outline:none}input:focus{border-color:var(--pine2);box-shadow:0 0 0 3px #1d58451a}
+button,.btn{border:0;border-radius:11px;padding:12px 15px;font-weight:850;font-size:13px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:7px;transition:.16s}
+button:hover,.btn:hover{transform:translateY(-1px);filter:brightness(1.05)}button:disabled{opacity:.45;cursor:not-allowed;transform:none}
+.primary{background:var(--red);color:#fff}.green{background:var(--pine);color:#fff}.gold{background:var(--gold);color:#3a2c12}.pale{background:#e9efe8;color:var(--pine)}.danger{background:#f7e4e3;color:#982c37}.small{padding:8px 10px;font-size:11px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:end}.row>*{flex:1;min-width:0}.hidden{display:none!important}.full{width:100%;margin-top:14px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:17px 0}.stat{background:#edf2eb;border-radius:12px;padding:11px;text-align:center}.stat strong{display:block;color:var(--pine);font-size:22px}.stat span{font-size:10px;color:var(--muted);letter-spacing:.5px}
+.member{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 0;border-bottom:1px solid var(--line);font-size:13px}.member:last-child{border:0}.member small{display:block;color:var(--muted);margin-top:3px}.pill{font-size:10px;font-weight:850;background:#e8eee7;color:var(--pine);padding:5px 8px;border-radius:30px;white-space:nowrap}
+.note{padding:12px 14px;border-radius:11px;background:#fff1d5;color:#6d5422;font-size:12px;line-height:1.55;margin-top:15px}.status{padding:11px 13px;border-radius:10px;background:#eaf0e8;color:var(--pine);font-size:12px;line-height:1.5;white-space:pre-wrap;margin-top:12px}.error{background:#f8e7e5;color:#8f2934}
+.list{margin-top:12px}.empty{text-align:center;padding:22px;color:#859087;font-size:13px}
+.draw{text-align:center;padding:12px 0}.bucket{font-size:clamp(112px,26vw,180px);line-height:1.1;display:inline-block;cursor:pointer;user-select:none;filter:drop-shadow(0 14px 12px #102c2450);transition:transform .2s}.bucket:hover{transform:scale(1.04)}.bucket.shake{animation:shake 1.1s ease-in-out 2}@keyframes shake{0%,100%{transform:rotate(0) translateY(0)}15%{transform:rotate(-13deg) translateY(-8px)}30%{transform:rotate(13deg)}45%{transform:rotate(-10deg) translateY(-4px)}60%{transform:rotate(10deg)}75%{transform:rotate(-5deg)}}
+.ticket{max-width:510px;margin:18px auto 0;padding:23px 18px;border:2px dashed #d3a94e;border-radius:16px;background:linear-gradient(135deg,#fff8df,#fff);box-shadow:0 12px 30px #c8a85a30;animation:pop .7s cubic-bezier(.2,.9,.2,1)}@keyframes pop{0%{opacity:0;transform:scale(.55) rotate(-5deg)}70%{transform:scale(1.04) rotate(1deg)}100%{opacity:1;transform:scale(1)}}
+.tiny{font-size:11px;letter-spacing:2px;color:#9b762d;font-weight:900}.friend{font:clamp(28px,6vw,43px) Georgia,serif;color:var(--red);margin:10px 0}.spark{font-size:23px;letter-spacing:8px}
+hr{border:0;border-top:1px solid var(--line);margin:20px 0}.footer{text-align:center;color:#d3e1d8;font-size:11px;line-height:1.7;margin-top:22px}
+@media(max-width:560px){.card{border-radius:17px}.row>*{flex-basis:100%}.member{align-items:flex-start}}
+</style>
+</head>
+<body>
+<div class="snow" id="snow"></div>
+<div class="wrap">
+<header><div class="lights">✦ ✧ ✦ ✧ ✦</div><div class="eyebrow">A little surprise · A lot of Christmas magic</div><h1>Christmas Friend</h1><p class="tagline">Secret Santa Lottery</p></header>
+
+<main>
+<section id="admin" class="card hidden">
+ <h2>🎄 Admin Lottery Dashboard</h2>
+ <p class="muted">Add your members, generate the draw and send each person their own private invitation link.</p>
+ <div class="row">
+  <div><label for="personName">PARTICIPANT NAME</label><input id="personName" maxlength="70" placeholder="e.g. Alex Thomas"></div>
+  <div><label for="personPhone">WHATSAPP NUMBER (WITH COUNTRY CODE)</label><input id="personPhone" inputmode="tel" placeholder="919876543210"></div>
+ </div>
+ <div class="row" style="margin-top:12px"><button class="green" id="addBtn">＋ Add participant</button><button type="button" class="pale" id="clearBtn">Clear fields</button></div>
+ <div class="stats"><div class="stat"><strong id="count">0</strong><span>PARTICIPANTS</span></div><div class="stat"><strong id="drawState">Not drawn</strong><span>LOTTERY STATUS</span></div><div class="stat"><strong id="linkCount">0</strong><span>INVITATION LINKS</span></div></div>
+ <div class="member" style="font-weight:850"><span>Participant list</span><span class="pill" id="listState">Add at least 2</span></div>
+ <div id="peopleList" class="list"><div class="empty">No participants added yet.</div></div>
+ <div class="note"><b>How the no-database version works:</b> the draw is generated in this browser. Each personal link contains only that person's encrypted result and its individual decryption key. No participant list or complete draw is uploaded to GitHub.</div>
+ <button class="primary full" id="drawBtn">🎅 Generate Christmas Lottery</button>
+ <button class="danger full hidden" id="resetDrawBtn">↺ Reset lottery & edit participants</button>
+ <div id="adminStatus" class="status hidden"></div>
+ <div id="linksPanel" class="hidden"><hr><h2 style="font-size:21px">🔗 Personal invitation links</h2><p class="muted">Send each person only their own link. They tap the gift bucket to reveal their Christmas Friend.</p><div id="linksList" class="list"></div><div class="row" style="margin-top:12px"><button class="gold" id="exportBtn">⬇ Download link backup</button><button class="pale" id="copyAllBtn">Copy all links</button></div></div>
+</section>
+
+<section id="participant" class="card hidden">
+ <div class="draw">
+  <div class="eyebrow">Your Christmas surprise is waiting</div>
+  <h2 style="margin-top:10px">Ready to meet your Christmas Friend?</h2>
+  <p class="muted">Tap the magical gift bucket. Give it a little shake and discover who you're gifting this Christmas!</p>
+  <div id="bucket" class="bucket" role="button" tabindex="0" aria-label="Start your Christmas draw">🎁</div>
+  <p id="bucketHint" class="muted">Tap the gift bucket to begin your draw</p>
+  <div id="ticket" class="ticket hidden"><div class="spark">✨ 🎄 ✨</div><div class="tiny">YOUR CHRISTMAS FRIEND IS</div><div id="friend" class="friend"></div><p class="muted">Keep it a secret and make their Christmas magical! 🎅</p><div class="spark">🎁 ⭐ 🎁</div></div>
+  <div id="participantStatus" class="status error hidden"></div>
+ </div>
+</section>
+</main>
+<div class="footer">Made with Christmas spirit · Keep the surprise secret!<br>No database · Static GitHub Pages edition</div>
+</div>
+
+<script>
+const STORE='christmas_friend_static_v2';
+const $=id=>document.getElementById(id);
+let members=[], links=[], drawn=false, running=false;
+
+function show(id,on=true){$(id).classList.toggle('hidden',!on)}
+function setStatus(id,msg,error=false){$(id).textContent=msg;$(id).classList.toggle('error',error);show(id,true)}
+function cleanPhone(v){return String(v||'').replace(/\D/g,'')}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function save(){localStorage.setItem(STORE,JSON.stringify({members,links,drawn}))}
+function load(){try{const d=JSON.parse(localStorage.getItem(STORE)||'{}');members=Array.isArray(d.members)?d.members:[];links=Array.isArray(d.links)?d.links:[];drawn=!!d.drawn}catch(e){members=[];links=[];drawn=false}}
+function makeSnow(){for(let i=0;i<38;i++){const f=document.createElement('span');f.className='flake';f.textContent=Math.random()>.5?'❄':'✦';f.style.left=Math.random()*100+'%';f.style.fontSize=(8+Math.random()*12)+'px';f.style.animationDuration=(8+Math.random()*14)+'s';f.style.animationDelay=(-Math.random()*20)+'s';$('snow').appendChild(f)}}
+function baseUrl(){return location.href.split('?')[0].split('#')[0]}
+function b64url(bytes){let s='';for(const b of bytes)s+=String.fromCharCode(b);return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
+function fromB64url(s){s=s.replace(/-/g,'+').replace(/_/g,'/');s+='='.repeat((4-s.length%4)%4);return Uint8Array.from(atob(s),c=>c.charCodeAt(0))}
+function randomBytes(n){const b=new Uint8Array(n);crypto.getRandomValues(b);return b}
+async function makeInvite(friendName){
+ const key=await crypto.subtle.generateKey({name:'AES-GCM',length:256},true,['encrypt','decrypt']);
+ const iv=randomBytes(12);
+ const data=new TextEncoder().encode(JSON.stringify({friend:friendName}));
+ const cipher=await crypto.subtle.encrypt({name:'AES-GCM',iv},key,data);
+ const rawKey=await crypto.subtle.exportKey('raw',key);
+ // The ciphertext is in the query; the individual key is in the URL fragment.
+ // Fragments are not sent in HTTP requests to GitHub Pages.
+ return baseUrl()+'?gift='+b64url(new Uint8Array(cipher))+'&iv='+b64url(iv)+'#key='+b64url(new Uint8Array(rawKey));
+}
+async function readInvite(){
+ const params=new URLSearchParams(location.search),cipher=params.get('gift'),iv=params.get('iv');
+ const fragment=new URLSearchParams(location.hash.slice(1)),keyText=fragment.get('key');
+ if(!cipher||!iv||!keyText)return null;
+ const key=await crypto.subtle.importKey('raw',fromB64url(keyText),{name:'AES-GCM'},false,['decrypt']);
+ const plain=await crypto.subtle.decrypt({name:'AES-GCM',iv:fromB64url(iv)},key,fromB64url(cipher));
+ const data=JSON.parse(new TextDecoder().decode(plain));
+ if(!data||typeof data.friend!=='string'||!data.friend.trim())throw new Error('This invitation does not contain a valid result.');
+ return data.friend;
+}
+function render(){
+ $('count').textContent=members.length;$('drawState').textContent=drawn?'Complete':'Not drawn';$('linkCount').textContent=links.length;
+ $('listState').textContent=drawn?'Draw completed':members.length<2?'Add at least 2':'Ready to draw';
+ $('drawBtn').disabled=members.length<2||drawn;$('drawBtn').textContent=drawn?'✓ Lottery completed':'🎅 Generate Christmas Lottery';
+ $('addBtn').disabled=drawn;
+ show('resetDrawBtn',drawn);
+ $('peopleList').innerHTML=members.length?members.map((m,i)=>`<div class="member"><div><b>${esc(m.name)}</b><small>${esc(m.phone||'No WhatsApp number')}</small></div><button class="small danger" data-remove="${i}" ${drawn?'disabled':''}>Remove</button></div>`).join(''):'<div class="empty">No participants added yet.</div>';
+ document.querySelectorAll('[data-remove]').forEach(b=>b.onclick=()=>{if(drawn)return;if(confirm('Remove '+members[+b.dataset.remove].name+'?')){members.splice(+b.dataset.remove,1);save();render()}});
+ renderLinks();
+}
+function renderLinks(){
+ if(!drawn||!links.length){show('linksPanel',false);return}
+ show('linksPanel');
+ $('linksList').innerHTML=links.map((x,i)=>`<div class="member"><div><b>${esc(x.name)}</b><small>${esc(x.phone||'No WhatsApp number')}</small></div><div class="row" style="flex:0 0 auto"><button class="small pale" data-copy="${i}">Copy link</button>${x.phone?`<button class="small green" data-wa="${i}">WhatsApp</button>`:''}</div></div>`).join('');
+ document.querySelectorAll('[data-copy]').forEach(b=>b.onclick=async()=>{try{await navigator.clipboard.writeText(links[+b.dataset.copy].url);b.textContent='Copied!';setTimeout(()=>b.textContent='Copy link',1300)}catch(e){prompt('Copy this invitation link:',links[+b.dataset.copy].url)}});
+ document.querySelectorAll('[data-wa]').forEach(b=>b.onclick=()=>{const x=links[+b.dataset.wa],msg=`Hi ${x.name}! 🎄 Your Christmas Friend lucky draw is ready. Open your personal link and tap the gift to reveal your Christmas Friend: ${x.url}`;window.open('https://wa.me/'+x.phone+'?text='+encodeURIComponent(msg),'_blank','noopener')});
+}
+function addMember(){
+ const name=$('personName').value.trim(),raw=$('personPhone').value.trim(),phone=cleanPhone(raw);
+ if(!name){alert('Please enter a participant name.');return}
+ if(raw&&!phone){alert('Enter a valid WhatsApp number with country code.');return}
+ if(members.some(x=>x.name.toLowerCase()===name.toLowerCase())){alert('That participant name is already on the list.');return}
+ if(phone&&members.some(x=>x.phone===phone)){alert('That WhatsApp number is already on the list.');return}
+ members.push({name,phone});save();$('personName').value='';$('personPhone').value='';render();$('personName').focus();
+}
+function sattolo(items){
+ const a=items.slice();
+ // Sattolo's algorithm creates one random cycle, so no participant gets themselves.
+ for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*i);[a[i],a[j]]=[a[j],a[i]]}
+ return a;
+}
+async function generate(){
+ if(members.length<2)return;
+ if(!confirm('Generate the lottery? This locks the participant list and creates each personal invitation link.'))return;
+ $('drawBtn').disabled=true;
+ try{
+  const recipients=sattolo(members.map(x=>x.name));
+  const newLinks=[];
+  for(let i=0;i<members.length;i++){newLinks.push({...members[i],url:await makeInvite(recipients[i])})}
+  links=newLinks;drawn=true;save();render();
+  setStatus('adminStatus','Lottery generated! Each invitation contains only its own encrypted result. Share each link privately. Download the link backup before closing or clearing this browser.');
+ }catch(e){setStatus('adminStatus','Could not create the links: '+e.message,true);$('drawBtn').disabled=false}
+}
+async function reveal(){
+ if(running)return;running=true;$('bucket').classList.add('shake');$('bucketHint').textContent='The Christmas magic is working…';
+ await new Promise(r=>setTimeout(r,2300));
+ try{const name=await readInvite();if(!name)throw new Error('This invitation link is incomplete or invalid. Please ask the organiser for your personal link.');$('friend').textContent=name;show('ticket');$('bucket').textContent='🎄';$('bucketHint').textContent='Your Christmas Friend has been revealed!'}
+ catch(e){setStatus('participantStatus',e.message||'Unable to open this invitation.',true)}
+ finally{$('bucket').classList.remove('shake');running=false}
+}
+$('addBtn').onclick=addMember;$('personName').onkeydown=e=>{if(e.key==='Enter')$('personPhone').focus()};$('personPhone').onkeydown=e=>{if(e.key==='Enter')addMember()};
+$('clearBtn').onclick=(event)=>{
+ event.preventDefault();
+ const nameField=$('personName');
+ const phoneField=$('personPhone');
+ nameField.value='';
+ phoneField.value='';
+ nameField.focus();
+};
+$('drawBtn').onclick=generate;
+$('resetDrawBtn').onclick=()=>{
+ if(!drawn)return;
+ const ok=confirm('Reset the lottery so you can add or remove participants? The current invitation links cannot be cancelled because they are self-contained. You must discard the old links and share only the newly generated links. Continue?');
+ if(!ok)return;
+ drawn=false;links=[];save();render();
+ setStatus('adminStatus','Lottery reset. You can now add or remove participants. When the list is final, generate a new lottery and share only the new links. Old links may still reveal the previous draw, so do not use them.');
+};
+$('exportBtn').onclick=()=>{const blob=new Blob([JSON.stringify({version:2,drawn,links},null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='Christmas_Friend_Links_Backup.json';a.click();URL.revokeObjectURL(a.href)};
+$('copyAllBtn').onclick=async()=>{const txt=links.map(x=>`${x.name}${x.phone?' ('+x.phone+')':''}\n${x.url}`).join('\n\n');try{await navigator.clipboard.writeText(txt);alert('All invitation links copied.')}catch(e){prompt('Copy all invitation links:',txt)}};
+function init(){
+ makeSnow();const hasGift=new URLSearchParams(location.search).has('gift');
+ if(hasGift){show('participant');$('bucket').onclick=reveal;$('bucket').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();reveal()}}}
+ else{show('admin');load();render()}
+}
+init();
+</script>
+</body></html>
